@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroTrace (TidySend) — 100% Offline Anti-AI Privacy Workbench</title>
+  <meta name="description" content="100% offline iPhone privacy workbench: anti-AI exterior-ring redaction, zero-metadata PDF export, anti-inference risk checks, and local AI prompt redaction & restore." />
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --card: #FFFFFF;
+      --ink: #1C1B19;
+      --muted: #5C5953;
+      --line: #E6E2D8;
+      --accent: #0D9488;
+      --accent-soft: #E6F6F4;
+      --indigo: #4F46E5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 40px 20px 72px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 36px; gap: 12px; }
+    .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .nav { display: flex; gap: 16px; align-items: center; font-size: 14px; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav a:hover { color: var(--ink); }
+    .hero {
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+      padding: 36px 32px; box-shadow: 0 6px 24px rgba(0,0,0,0.03); margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block; background: var(--accent-soft); color: var(--accent);
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.2; letter-spacing: -0.03em; }
+    .lead { color: var(--muted); font-size: 16px; margin: 0 0 24px; max-width: 640px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; text-decoration: none;
+    }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-secondary { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 20px; }
+    .feat {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+    }
+    .feat h2 { margin: 0 0 8px; font-size: 16px; }
+    .feat p { margin: 0; font-size: 14px; color: var(--muted); }
+    .footer { text-align: center; margin-top: 36px; font-size: 13px; color: var(--muted); }
+    .footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">Zero<span>Trace</span></div>
+      <nav class="nav">
+        <a href="./privacy.html">Privacy</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badge">100% On-Device · Zero Network · iOS</div>
+      <h1>Anti-AI Redaction &amp; Local Privacy Workbench</h1>
+      <p class="lead">Destroy sensitive pixels against AI reconstruction, export zero-metadata PDFs, detect context re-identification risks, and redact prompts before sending to AI—all strictly offline on your iPhone.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./support.html">Support &amp; FAQ</a>
+        <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+        <a class="btn btn-secondary" href="./privacy.html?lang=zh">简体中文隐私政策</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="feat">
+        <h2>Exterior-Ring Synthesis</h2>
+        <p>Original pixels inside redacted zones never enter the calculation—blocking AI de-pixelation and blur-recovery attacks.</p>
+      </div>
+      <div class="feat">
+        <h2>Zero-Metadata PDF &amp; JPEG</h2>
+        <p>Strips EXIF, GPS, embedded thumbnails, PDF text layers, and timestamped filenames with byte-level verification.</p>
+      </div>
+      <div class="feat">
+        <h2>AI Prompt Firewall &amp; Restore</h2>
+        <p>Structured placeholders, automatic alias protection, anti-inference risk checks, and one-tap local restore via Keychain &amp; Shortcuts.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="./privacy.html">Privacy Policy</a> · <a href="./support.html">Support</a> · © 2026 ZeroTrace (com.tidysend)
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroTrace — Privacy Policy / 隐私政策</title>
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --card: #FFFFFF;
+      --ink: #1C1B19;
+      --muted: #5C5953;
+      --line: #E6E2D8;
+      --accent: #0D9488;
+      --accent-soft: #E6F6F4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 36px 20px 64px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .lang-switch {
+      display: inline-flex; background: var(--card); border: 1px solid var(--line);
+      border-radius: 999px; padding: 3px;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--ink); color: #fff; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 20px; padding: 28px 26px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .badge {
+      display: inline-block; background: var(--accent-soft); color: var(--accent);
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+    .updated { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+    h2 { font-size: 17px; margin: 24px 0 8px; }
+    p, li { color: #2E2C28; font-size: 15px; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+    .footer {
+      text-align: center; margin-top: 28px; font-size: 13px; color: var(--muted);
+    }
+    .footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    [data-lang="zh"] { display: none; }
+    body.zh [data-lang="en"] { display: none; }
+    body.zh [data-lang="zh"] { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">Zero<span>Trace</span></div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+        <button id="btn-zh" onclick="setLang('zh')">简体中文</button>
+      </div>
+    </div>
+
+    <main class="card">
+      <div data-lang="en">
+        <div class="badge">100% On-Device · Zero Data Collection</div>
+        <h1>Privacy Policy</h1>
+        <div class="updated">Effective Date: December 22, 2026 · App Bundle ID: com.tidysend</div>
+
+        <p><strong>ZeroTrace</strong> is built around a single principle: your photos, PDFs, documents, and text never leave your device. We do not operate servers that receive your files, and we do not collect, store, sell, or share any personal data.</p>
+
+        <h2>1. Data We Collect</h2>
+        <p><strong>None.</strong> ZeroTrace does not collect personal information, usage analytics, crash telemetry, advertising identifiers (IDFA), location data, or account credentials. The app contains zero third-party tracking or advertising SDKs and makes no network requests during normal operation.</p>
+
+        <h2>2. 100% On-Device Processing</h2>
+        <ul>
+          <li><strong>Image &amp; PDF Redaction:</strong> All pixel synthesis (mosaic, soft blur, solid cover), cropping, watermarking, metadata stripping (EXIF/GPS/thumbnails/PDF text layers), and document scanning run strictly on your iPhone using Apple native frameworks (CoreGraphics, CoreImage, PDFKit, Vision).</li>
+          <li><strong>AI Text Firewall &amp; Anti-Inference Audit:</strong> Sensitive-entity detection, alias protection, placeholder substitution, anti-inference risk checks, and reply restoration run locally using offline rules and Apple NaturalLanguage (<code>NLTagger</code>).</li>
+          <li><strong>Local Encrypted Storage:</strong> Your custom sensitive lexicon and AI placeholder mapping vaults are stored exclusively in your device's local iOS Keychain (non-synced, device-only). AI mapping vaults expire automatically after 7 days and can be cleared at any time.</li>
+          <li><strong>Clipboard Protection:</strong> Restored text and redacted images copied from ZeroTrace use iOS local-only pasteboard options with automatic 3-minute expiration to prevent cross-device leakage.</li>
+        </ul>
+
+        <h2>3. Device Permissions</h2>
+        <ul>
+          <li><strong>Camera (Optional):</strong> Used only when you choose to scan paper documents, receipts, or ID cards locally.</li>
+          <li><strong>Photos — Add Only (Optional):</strong> Used only to save your clean redacted images to Photos. ZeroTrace uses Apple's system <code>PhotosPicker</code> to select images and never requests read access to your full photo library.</li>
+          <li><strong>Face ID / Touch ID (Optional):</strong> Used only if you enable the optional App Lock inside Settings. Biometric verification is handled entirely by iOS; ZeroTrace never accesses biometric data.</li>
+        </ul>
+
+        <h2>4. Share Extension &amp; Temporary Files</h2>
+        <p>Files shared to ZeroTrace from other apps are staged inside a private on-device App Group container (<code>group.com.tidysend</code>) solely for immediate import and are deleted once imported. Temporary export files are protected with iOS Complete File Protection and purged automatically on launch.</p>
+
+        <h2>5. Children's Privacy</h2>
+        <p>Because ZeroTrace collects no data of any kind from any user, it does not knowingly collect personal information from children under 13 (or the applicable age of digital consent).</p>
+
+        <h2>6. Changes &amp; Contact</h2>
+        <p>If this Privacy Policy is updated, the revised version will be posted on this page with an updated effective date. For questions, contact us at <a href="mailto:support@tidysendapp.com">support@tidysendapp.com</a>.</p>
+      </div>
+
+      <div data-lang="zh">
+        <div class="badge">100% 端侧本地运行 · 零数据收集</div>
+        <h1>隐私政策</h1>
+        <div class="updated">生效日期：2026 年 12 月 22 日 · 应用标识：com.tidysend</div>
+
+        <p><strong>防 AI 打码（ZeroTrace）</strong>坚持单一核心原则：您的照片、PDF、办公文档与文本全程仅在您的 iPhone 本地处理，绝不上传至任何服务器。我们不收集、存储、出售或向任何第三方共享您的个人数据。</p>
+
+        <h2>一、我们收集哪些信息</h2>
+        <p><strong>不收集任何信息。</strong>本应用不收集个人身份信息、行为统计、崩溃上报、广告标识符（IDFA）、地理位置或账号密码，不包含任何第三方广告或统计 SDK，核心功能在完全断网环境下均可正常运行。</p>
+
+        <h2>二、100% 本机离线处理</h2>
+        <ul>
+          <li><strong>图片与 PDF 脱敏：</strong>所有外环合成打码（马赛克、柔焦、纯色）、裁剪旋转、防盗水印、元数据清理（EXIF/GPS/缩略图/PDF 底层文字层）与文档扫描增强均在设备本地通过 Apple 原生框架完成。</li>
+          <li><strong>AI 文本脱敏与防反推体检：</strong>敏感词与别名识别、占位符替换、上下文防反推风险体检与回复还原全部基于本地离线规则库与 Apple <code>NLTagger</code> 完成。</li>
+          <li><strong>本机加密存储：</strong>您的自定义敏感词库与 AI 占位对照表仅加密保存在本机 iOS 钥匙串（Keychain，不同步至 iCloud）。AI 对照表默认 7 天自动过期销毁，您也可以随时一键清空。</li>
+          <li><strong>剪贴板安全保护：</strong>还原后的真实文本与脱敏图复制默认启用仅本机剪贴板（<code>localOnly</code>）并设置 3 分钟自动过期，防止跨设备同步泄露。</li>
+        </ul>
+
+        <h2>三、系统权限说明</h2>
+        <ul>
+          <li><strong>相机权限（可选）：</strong>仅在您主动点击拍照、文档扫描或证件复印时调用，画面绝不上传。</li>
+          <li><strong>相册仅添加权限（可选）：</strong>仅用于将脱敏完成的无痕图片保存到系统相册。选图采用 iOS 原生系统选择器，本应用不申请读取您的全部相册内容。</li>
+          <li><strong>面容 ID / 触控 ID（可选）：</strong>仅在您于设置中主动开启应用锁时调用，身份校验完全由 iOS 系统完成，本应用无法获取任何生物特征数据。</li>
+        </ul>
+
+        <h2>四、系统分享扩展与临时文件</h2>
+        <p>从其他 App 通过系统分享发送到本应用的文件，仅临时存放在本机私有 App Group 容器（<code>group.com.tidysend</code>）中用于立即导入，导入后即刻删除。导出临时文件均启用 iOS 锁屏完全文件保护，并在每次冷启动时自动清理。</p>
+
+        <h2>五、联系我们</h2>
+        <p>如本隐私政策后续更新，将在本页公布最新版本。如有任何隐私或合规疑问，请联系：<a href="mailto:support@tidysendapp.com">support@tidysendapp.com</a>。</p>
+      </div>
+    </main>
+
+    <div class="footer">
+      <a href="./support.html">Support / 技术支持</a> · © 2026 ZeroTrace (com.tidysend)
+    </div>
+  </div>
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('zh', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('zh') && !location.search.includes('lang=en')) {
+      // Keep English default unless user explicitly passes ?lang=zh
+    }
+    if (location.search.includes('lang=zh')) setLang('zh');
+  </script>
+</body>
+</html>

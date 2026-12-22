@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroTrace — Support / 技术支持</title>
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --card: #FFFFFF;
+      --ink: #1C1B19;
+      --muted: #5C5953;
+      --line: #E6E2D8;
+      --accent: #0D9488;
+      --accent-soft: #E6F6F4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 36px 20px 64px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .lang-switch {
+      display: inline-flex; background: var(--card); border: 1px solid var(--line);
+      border-radius: 999px; padding: 3px;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--ink); color: #fff; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 20px; padding: 28px 26px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
+    h2 { font-size: 17px; margin: 22px 0 10px; }
+    details {
+      border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+      margin-bottom: 10px; background: #FAF9F6;
+    }
+    summary { font-weight: 600; font-size: 15px; cursor: pointer; }
+    details p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+    .cta {
+      display: inline-block; margin-top: 10px; background: var(--ink); color: #fff;
+      text-decoration: none; padding: 11px 20px; border-radius: 999px;
+      font-size: 14px; font-weight: 600;
+    }
+    .footer { text-align: center; margin-top: 24px; font-size: 13px; color: var(--muted); }
+    .footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    [data-lang="zh"] { display: none; }
+    body.zh [data-lang="en"] { display: none; }
+    body.zh [data-lang="zh"] { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">Zero<span>Trace</span></div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+        <button id="btn-zh" onclick="setLang('zh')">简体中文</button>
+      </div>
+    </div>
+
+    <main class="card">
+      <div data-lang="en">
+        <h1>ZeroTrace Support</h1>
+        <p class="sub">On-device anti-AI redaction for screenshots, PDFs, ID photocopies, and AI prompts.</p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <details open>
+          <summary>Why does exterior-ring redaction stop AI pixel reconstruction?</summary>
+          <p>Traditional blur and mosaic average the original sensitive pixels underneath, allowing AI de-pixelation models to recover digits or text. ZeroTrace samples only a 6–14px exterior background ring and synthesizes 100% opaque cover pixels—zero interior pixels ever enter the calculation.</p>
+        </details>
+
+        <details>
+          <summary>How do I redact images or PDFs directly from Photos, Mail, or Messages?</summary>
+          <p>Tap the iOS Share button on any image, PDF, or text, then choose <strong>ZeroTrace</strong> in the Share Sheet. The file is transferred locally via App Group and opened immediately in the editor.</p>
+        </details>
+
+        <details>
+          <summary>Why did Photos saving fail after I denied permission?</summary>
+          <p>Open iOS <strong>Settings → ZeroTrace → Photos</strong> and allow <strong>Add Photos Only</strong>. Alternatively, choose <strong>Share Only</strong> or <strong>Save to Files</strong> in the export drawer without granting Photos permission.</p>
+        </details>
+
+        <details>
+          <summary>How does AI Text Redaction &amp; Restore work?</summary>
+          <p>Paste text or import <code>.docx / .pdf / .txt / .md / .csv</code>. ZeroTrace replaces sensitive details with ordered placeholders like <code>[Party_A]</code> or <code>[Amount_1]</code> and saves the mapping table encrypted in your local Keychain for 7 days. Paste the AI's reply into Step 2 to restore the original values locally.</p>
+        </details>
+
+        <details>
+          <summary>How do I switch between English and Simplified Chinese?</summary>
+          <p>Tap the gear icon in the top-right corner of the home screen, select <strong>Language</strong>, and choose Follow System, English, or 简体中文.</p>
+        </details>
+
+        <h2>Contact Us</h2>
+        <p>Need help or want to report an issue? Email us with your iOS version and a brief description—we typically reply within 1–2 business days.</p>
+        <a class="cta" href="mailto:support@tidysendapp.com?subject=ZeroTrace%20Support">Email support@tidysendapp.com</a>
+      </div>
+
+      <div data-lang="zh">
+        <h1>防 AI 打码（ZeroTrace）技术支持</h1>
+        <p class="sub">100% 本机离线防 AI 脱敏工具，覆盖截图、多页 PDF、证件 A4 复印与 AI 文本防火墙。</p>
+
+        <h2>常见问题</h2>
+
+        <details open>
+          <summary>外环合成打码为什么能防止 AI 还原？</summary>
+          <p>传统马赛克和模糊会对被遮挡区域内部原像素做平均，容易被 AI 去马赛克模型反推数字或字符。ZeroTrace 仅采样选区外围 6–14px 背景色调合成覆盖层，内部原像素 0 参与运算，彻底销毁底层信息。</p>
+        </details>
+
+        <details>
+          <summary>如何从微信、相册或文件 App 直接导入打码？</summary>
+          <p>点击系统「分享」按钮，在分享面板中选择<strong>防 AI 打码（ZeroTrace）</strong>，文件将通过本机私有容器直接导入编辑器，全程不经过网络。</p>
+        </details>
+
+        <details>
+          <summary>提示相册保存失败怎么办？</summary>
+          <p>请前往 iPhone <strong>设置 → 防 AI 打码 → 照片</strong>，开启<strong>仅添加照片</strong>权限；或在导出抽屉直接选择<strong>仅分享</strong>或<strong>存到文件</strong>。</p>
+        </details>
+
+        <details>
+          <summary>AI 文本脱敏与一键还原如何使用？</summary>
+          <p>粘贴正文或导入 <code>.docx / .pdf / .txt / .md / .csv</code>，应用会自动将敏感信息替换为保结构占位符（如 <code>[甲方]</code>、<code>[金额_1]</code>），并将对照表加密存于本机钥匙串 7 天。拿到 AI 回复后切到步骤 2 即可一键还原。</p>
+        </details>
+
+        <details>
+          <summary>如何切换英文与简体中文界面？</summary>
+          <p>点击首页右上角设置齿轮图标 → <strong>语言（Language）</strong>，即可随时切换跟随系统、English 或简体中文。</p>
+        </details>
+
+        <h2>联系我们</h2>
+        <p>如遇问题或有功能建议，欢迎发邮件联系我们（可附带 iOS 系统版本和复现说明），我们通常在 1–2 个工作日内回复。</p>
+        <a class="cta" href="mailto:support@tidysendapp.com?subject=ZeroTrace%20%E6%8A%80%E6%9C%AF%E6%94%AF%E6%8C%81">发送邮件至 support@tidysendapp.com</a>
+      </div>
+    </main>
+
+    <div class="footer">
+      <a href="./privacy.html">Privacy Policy / 隐私政策</a> · © 2026 ZeroTrace (com.tidysend)
+    </div>
+  </div>
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('zh', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+    }
+    if (location.search.includes('lang=zh')) setLang('zh');
+  </script>
+</body>
+</html>
